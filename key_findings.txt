@@ -1,0 +1,7 @@
+Target 0: 14381
+Target 1: 4777
+Remaining missing values: 0
+Remaining duplicates: 0
+Missing numerical values were filled using median.
+Missing categorical values were filled with Unknown.
+Outliers were detected using IQR and retained.
