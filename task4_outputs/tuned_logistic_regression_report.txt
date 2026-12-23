@@ -1,0 +1,10 @@
+Tuned Logistic Regression\n              precision    recall  f1-score   support
+
+           0       0.92      0.77      0.84      2877
+           1       0.53      0.79      0.63       955
+
+    accuracy                           0.77      3832
+   macro avg       0.72      0.78      0.73      3832
+weighted avg       0.82      0.77      0.79      3832
+\nConfusion Matrix:\n[[2210  667]
+ [ 203  752]]

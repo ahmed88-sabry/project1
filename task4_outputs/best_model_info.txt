@@ -1,0 +1,1 @@
+Best model: Random Forest\nSelection criteria: highest validation F1-Score, then ROC-AUC as tie-breaker.\n\nImportant: best_model.joblib expects Task 3's preprocessed feature matrix.\nThe saved preprocessor is included for integration; ensure any feature-selection step from Task 3 is also reproduced if it removed columns.\n

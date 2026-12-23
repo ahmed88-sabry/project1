@@ -1,0 +1,10 @@
+Random Forest\n              precision    recall  f1-score   support
+
+           0       0.91      0.80      0.85      2877
+           1       0.56      0.77      0.65       955
+
+    accuracy                           0.79      3832
+   macro avg       0.74      0.79      0.75      3832
+weighted avg       0.83      0.79      0.80      3832
+\nConfusion Matrix:\n[[2307  570]
+ [ 216  739]]
