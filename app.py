@@ -2,59 +2,70 @@
 import streamlit as st
 import pandas as pd
 import joblib
-import os
-
-# Page configuration
-st.set_page_config(
-    page_title="HR Analytics - Job Change Prediction",
-    page_icon="💼",
-    layout="wide"
-)
-
-# Load trained model and preprocessor
-MODEL_PATH = "task4_outputs/best_model.joblib"
-PREPROCESSOR_PATH = "task3_outputs/preprocessor.joblib"
-
-model = joblib.load(MODEL_PATH)
-preprocessor = joblib.load(PREPROCESSOR_PATH)
-
-# Load dataset to get the available input options
-df = pd.read_csv("cleaned_train.csv")
-
-# Application title
-st.title("💼 HR Analytics - Job Change Prediction")
-
-st.write(
-    "This application predicts whether an employee "
-    "is likely to look for a new job based on their information."
-)
-
-st.divider()
-
-st.subheader("Employee Information")
-
-st.write("Please enter the employee details below:")
-
-
-col1, col2 = st.columns(2)
-
-
-import streamlit as st
-import pandas as pd
-import joblib
 
 # --------------------------------
 # 1. Page Configuration
 # --------------------------------
 
 st.set_page_config(
-    page_title="HR Analytics - Job Change Prediction",
+    page_title="HR Analytics",
     page_icon="💼",
     layout="wide"
 )
 
 # --------------------------------
-# 2. Load Model and Preprocessor
+# 2. Custom Design
+# --------------------------------
+
+st.markdown("""
+<style>
+.stApp {
+    background-color: #F7F9F6;
+}
+
+.block-container {
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+    max-width: 1200px;
+}
+
+h1, h2, h3 {
+    color: #263B30 !important;
+}
+
+p, label {
+    color: #46564A;
+}
+
+div[data-baseweb="select"] > div,
+div[data-baseweb="input"] > div {
+    background-color: white;
+    border-radius: 10px;
+    border-color: #DCE5DA;
+}
+
+.stFormSubmitButton > button {
+    background-color: #78947B;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    min-height: 45px;
+    font-weight: 600;
+}
+
+.stFormSubmitButton > button:hover {
+    background-color: #607C64;
+    color: white;
+}
+
+hr {
+    border-color: #E1E9DF;
+}
+</style>
+""", unsafe_allow_html=True)
+
+# --------------------------------
+# 3. Load Project Files
 # --------------------------------
 
 @st.cache_resource
@@ -70,14 +81,12 @@ def load_dataset():
 try:
     model, preprocessor = load_files()
     df = load_dataset()
-
 except Exception as e:
     st.error(f"Error loading project files: {e}")
     st.stop()
 
-
 # --------------------------------
-# 3. Application Title
+# 4. Application Header
 # --------------------------------
 
 st.title("💼 HR Analytics")
@@ -90,21 +99,18 @@ st.write(
 
 st.divider()
 
-
 # --------------------------------
-# 4. Input Form
+# 5. Employee Information Form
 # --------------------------------
 
-st.subheader("Enter Employee Information")
-
-st.write("Please fill in the employee details:")
+st.subheader("Employee Information")
+st.write("Please enter the employee details below:")
 
 with st.form("employee_form"):
 
     col1, col2 = st.columns(2)
 
     with col1:
-
         city = st.selectbox(
             "City",
             sorted(df["city"].dropna().astype(str).unique())
@@ -139,7 +145,6 @@ with st.form("employee_form"):
         )
 
     with col2:
-
         major_discipline = st.selectbox(
             "Major Discipline",
             sorted(df["major_discipline"].dropna().astype(str).unique())
@@ -181,9 +186,8 @@ with st.form("employee_form"):
         use_container_width=True
     )
 
-
 # --------------------------------
-# 5. Prediction
+# 6. Prediction
 # --------------------------------
 
 if submitted:
@@ -204,41 +208,25 @@ if submitted:
     }])
 
     try:
-
-        # Apply the same preprocessing used during training
         processed_data = preprocessor.transform(input_data)
-
-        # Predict the result
         prediction = int(model.predict(processed_data)[0])
+
+        probabilities = model.predict_proba(processed_data)[0]
+        class_index = list(model.classes_).index(1)
+        probability = probabilities[class_index] * 100
 
         st.divider()
         st.subheader("Prediction Result")
 
         if prediction == 1:
-
-            st.success(
-                "Likely to look for a job change"
-            )
-
+            st.success("Likely to look for a job change")
         else:
+            st.info("Not likely to look for a job change")
 
-            st.info(
-                "Not likely to look for a job change"
-            )
-
-        # Display prediction probability
-        if hasattr(model, "predict_proba"):
-
-            probabilities = model.predict_proba(processed_data)[0]
-
-            class_index = list(model.classes_).index(1)
-
-            probability = probabilities[class_index] * 100
-
-            st.metric(
-                "Probability of Job Change",
-                f"{probability:.2f}%"
-            )
+        st.metric(
+            "Probability of Job Change",
+            f"{probability:.2f}%"
+        )
 
         st.caption(
             "Note: This result is a machine learning prediction "
@@ -246,14 +234,11 @@ if submitted:
         )
 
     except Exception as e:
-
         st.error(f"Prediction Error: {e}")
 
-
 # --------------------------------
-# 6. Footer
+# 7. Footer
 # --------------------------------
 
 st.divider()
-
 st.caption("HR Analytics Project | Machine Learning")
